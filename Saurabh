@@ -1,0 +1,86 @@
+#include <stdio.h>
+#include <string.h>
+
+struct Student {
+    int id;
+    char name[50];
+    char branch[30];
+    float cgpa;
+};
+
+struct Company {
+    int cid;
+    char cname[50];
+    float minCGPA;
+};
+
+int main() {
+    struct Student s[50];
+    struct Company c[20];
+    int scount = 0, ccount = 0;
+    int choice, i;
+
+    do {
+        printf("\n===== TALENT TRACK : CAMPUS PLACEMENT SYSTEM =====\n");
+        printf("1. Add Student\n");
+        printf("2. View Students\n");
+        printf("3. Add Company\n");
+        printf("4. View Companies\n");
+        printf("5. Exit\n");
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+
+        switch(choice) {
+
+        case 1:
+            printf("\nEnter Student ID: ");
+            scanf("%d", &s[scount].id);
+            printf("Enter Student Name: ");
+            scanf("%s", s[scount].name);
+            printf("Enter Branch: ");
+            scanf("%s", s[scount].branch);
+            printf("Enter CGPA: ");
+            scanf("%f", &s[scount].cgpa);
+            scount++;
+            printf("Student added successfully!\n");
+            break;
+
+        case 2:
+            printf("\n--- Student List ---\n");
+            for(i = 0; i < scount; i++) {
+                printf("ID: %d | Name: %s | Branch: %s | CGPA: %.2f\n",
+                       s[i].id, s[i].name, s[i].branch, s[i].cgpa);
+            }
+            break;
+
+        case 3:
+            printf("\nEnter Company ID: ");
+            scanf("%d", &c[ccount].cid);
+            printf("Enter Company Name: ");
+            scanf("%s", c[ccount].cname);
+            printf("Enter Minimum CGPA Required: ");
+            scanf("%f", &c[ccount].minCGPA);
+            ccount++;
+            printf("Company added successfully!\n");
+            break;
+
+        case 4:
+            printf("\n--- Company List ---\n");
+            for(i = 0; i < ccount; i++) {
+                printf("ID: %d | Company: %s | Min CGPA: %.2f\n",
+                       c[i].cid, c[i].cname, c[i].minCGPA);
+            }
+            break;
+
+        case 5:
+            printf("Exiting Talent Track...\n");
+            break;
+
+        default:
+            printf("Invalid choice!\n");
+        }
+
+    } while(choice != 5);
+
+    return 0;
+}
